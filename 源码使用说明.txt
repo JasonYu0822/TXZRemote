@@ -1,0 +1,5 @@
+同行者设备测试助手 Windows 源码包
+
+源码目录为 WindowsPort，使用 Electron + React + TypeScript。
+进入 WindowsPort 后执行 npm install，再按 README.md 运行开发、检查、测试和构建。
+本包不包含 node_modules、dist、out 和测试缓存，应用成品请使用应用包。

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RootNamespace>TXZRemote.Platform</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TXZRemote.Core\TXZRemote.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\resources\runtime-manifest.json" LogicalName="TXZRemote.Platform.Resources.runtime-manifest.json" />
+    <EmbeddedResource Include="..\..\resources\platform-tools\adb.exe" LogicalName="TXZRemote.Platform.Resources.platform-tools.adb.exe" />
+    <EmbeddedResource Include="..\..\resources\platform-tools\AdbWinApi.dll" LogicalName="TXZRemote.Platform.Resources.platform-tools.AdbWinApi.dll" />
+    <EmbeddedResource Include="..\..\resources\platform-tools\AdbWinUsbApi.dll" LogicalName="TXZRemote.Platform.Resources.platform-tools.AdbWinUsbApi.dll" />
+    <EmbeddedResource Include="..\..\resources\platform-tools\NOTICE.txt" LogicalName="TXZRemote.Platform.Resources.platform-tools.NOTICE.txt" />
+    <EmbeddedResource Include="..\..\resources\platform-tools\source.properties" LogicalName="TXZRemote.Platform.Resources.platform-tools.source.properties" />
+    <EmbeddedResource Include="..\..\resources\scrcpy-server" LogicalName="TXZRemote.Platform.Resources.scrcpy-server" />
+    <EmbeddedResource Include="..\..\resources\txz-vmic.jar" LogicalName="TXZRemote.Platform.Resources.txz-vmic.jar" />
+    <EmbeddedResource Include="..\..\resources\licenses\scrcpy-LICENSE.txt" LogicalName="TXZRemote.Platform.Resources.licenses.scrcpy-LICENSE.txt" />
+    <EmbeddedResource Include="..\..\resources\licenses\lucide-LICENSE.txt" LogicalName="TXZRemote.Platform.Resources.licenses.lucide-LICENSE.txt" />
+    <EmbeddedResource Include="..\..\resources\app-icon.png" LogicalName="TXZRemote.Platform.Resources.app-icon.png" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RootNamespace>TXZRemote.DeviceHarness</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TXZRemote.Core\TXZRemote.Core.csproj" />
+    <ProjectReference Include="..\..\src\TXZRemote.Infrastructure\TXZRemote.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\TXZRemote.Media\TXZRemote.Media.csproj" />
+  </ItemGroup>
+</Project>

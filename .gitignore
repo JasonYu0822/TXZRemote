@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.idea/
+publish/
+artifacts/
+TestResults/
+*.user
+*.suo
+*.nupkg
+*.snupkg

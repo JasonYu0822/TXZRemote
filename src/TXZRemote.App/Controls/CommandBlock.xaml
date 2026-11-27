@@ -1,0 +1,73 @@
+<UserControl
+    x:Class="TXZRemote.App.Controls.CommandBlock"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:TXZRemote.App.Controls">
+    <Border
+        MinHeight="34"
+        Padding="0"
+        Background="{StaticResource PageBrush}"
+        BorderBrush="{StaticResource BorderBrush}"
+        BorderThickness="1"
+        CornerRadius="7">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button
+                x:Name="ExpandButton"
+                Width="30"
+                Height="30"
+                Padding="0"
+                Click="Expand_Click"
+                Style="{StaticResource ToolbarIconButtonStyle}"
+                Visibility="Collapsed">
+                <FontIcon
+                    x:Name="ExpandGlyph"
+                    FontFamily="Segoe Fluent Icons"
+                    FontSize="12"
+                    Glyph="&#xE710;" />
+            </Button>
+            <Border
+                x:Name="ExpandSpacer"
+                Width="10"
+                HorizontalAlignment="Left"
+                Visibility="Visible" />
+            <ScrollViewer
+                Grid.Column="1"
+                Padding="8,0,10,0"
+                HorizontalScrollBarVisibility="Auto"
+                HorizontalScrollMode="Enabled"
+                VerticalScrollBarVisibility="Disabled"
+                VerticalScrollMode="Disabled">
+                <TextBlock
+                    x:Name="CommandText"
+                    VerticalAlignment="Center"
+                    FontFamily="{StaticResource MonoFontFamily}"
+                    FontSize="12"
+                    Foreground="{StaticResource MutedBrush}"
+                    IsTextSelectionEnabled="True"
+                    Text="—"
+                    TextWrapping="NoWrap" />
+            </ScrollViewer>
+            <Button
+                x:Name="CopyButton"
+                Grid.Column="2"
+                Width="30"
+                Height="30"
+                Padding="0"
+                Click="Copy_Click"
+                Style="{StaticResource ToolbarIconButtonStyle}"
+                ToolTipService.ToolTip="复制完整命令">
+                <FontIcon
+                    x:Name="CopyGlyph"
+                    FontFamily="Segoe Fluent Icons"
+                    FontSize="13"
+                    Foreground="{StaticResource MutedBrush}"
+                    Glyph="&#xE8C8;" />
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>

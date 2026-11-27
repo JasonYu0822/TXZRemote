@@ -1,0 +1,21 @@
+appId: com.local.txzremote
+productName: 同行者设备测试助手
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+asar: true
+extraResources:
+  - from: resources
+    to: resources
+win:
+  icon: build/icon.ico
+  target:
+    - portable
+  requestedExecutionLevel: asInvoker
+  artifactName: ${productName}-${version}-${arch}.${ext}
+portable:
+  artifactName: ${productName}-${version}-${arch}.${ext}

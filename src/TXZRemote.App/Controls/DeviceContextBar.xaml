@@ -1,0 +1,35 @@
+<UserControl
+    x:Class="TXZRemote.App.Controls.DeviceContextBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:TXZRemote.App.Controls">
+    <Grid ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <FontIcon
+            FontFamily="Segoe Fluent Icons"
+            FontSize="13"
+            VerticalAlignment="Center"
+            Foreground="{StaticResource MutedBrush}"
+            Glyph="&#xE81D;" />
+        <TextBlock
+            x:Name="TargetText"
+            Grid.Column="1"
+            VerticalAlignment="Center"
+            FontSize="11"
+            Foreground="{StaticResource MutedBrush}"
+            Text="尚未连接设备"
+            TextTrimming="CharacterEllipsis" />
+        <TextBlock
+            x:Name="BusyText"
+            Grid.Column="2"
+            VerticalAlignment="Center"
+            FontSize="10"
+            Foreground="{StaticResource MutedBrush}"
+            Text="操作进行中"
+            Visibility="Collapsed" />
+    </Grid>
+</UserControl>

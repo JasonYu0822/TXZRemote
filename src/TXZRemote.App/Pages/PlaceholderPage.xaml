@@ -1,0 +1,29 @@
+<Page
+    x:Class="TXZRemote.App.Pages.PlaceholderPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="Transparent"
+    mc:Ignorable="d">
+    <StackPanel MaxWidth="1200" Spacing="16">
+        <StackPanel Spacing="4">
+            <TextBlock x:Name="TitleText" Style="{StaticResource PageTitleTextStyle}" />
+            <TextBlock x:Name="SummaryText" Style="{StaticResource SecondaryTextStyle}" />
+        </StackPanel>
+
+        <Border Style="{StaticResource CardBorderStyle}">
+            <StackPanel Spacing="12">
+                <TextBlock Style="{StaticResource CardTitleTextStyle}" Text="页面骨架已接入" />
+                <TextBlock
+                    Style="{StaticResource BodyTextStyle}"
+                    Text="当前页面已连接到 WinUI 导航外壳。设备服务与业务控件将按 parity 清单逐项接入，本页不会用假数据冒充完成状态。" />
+                <Border Style="{StaticResource SubtleCardBorderStyle}">
+                    <TextBlock
+                        x:Name="SectionKeyText"
+                        Style="{StaticResource MonoTextStyle}" />
+                </Border>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Page>

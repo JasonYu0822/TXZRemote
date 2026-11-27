@@ -138,7 +138,6 @@
         <TitleBar
             x:Name="AppTitleBar"
             Grid.Row="0"
-            Height="48"
             IsBackButtonVisible="False"
             IsPaneToggleButtonVisible="True"
             PaneToggleRequested="AppTitleBar_PaneToggleRequested"

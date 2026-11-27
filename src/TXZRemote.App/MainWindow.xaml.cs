@@ -26,6 +26,10 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         Title = "同行者设备测试助手";
         ApplySystemTheme();
+        AppWindow.TitleBar.ExtendsContentIntoTitleBar = true;
+        AppWindow.TitleBar.PreferredHeightOption =
+            Microsoft.UI.Windowing.TitleBarHeightOption.Tall;
+        Shell.AppTitleBarControl.Height = AppWindow.TitleBar.Height;
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(Shell.TitleBarDragRegion);
         AppWindow.Resize(new SizeInt32(1120, 760));

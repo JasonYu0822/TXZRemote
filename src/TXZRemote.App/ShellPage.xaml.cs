@@ -18,6 +18,7 @@ public sealed partial class ShellPage : UserControl
     private bool virtualMicRunning;
     private Microsoft.UI.Dispatching.DispatcherQueueTimer? copyFeedbackTimer;
     private Microsoft.UI.Dispatching.DispatcherQueueTimer? noticeTimer;
+    private Microsoft.UI.Dispatching.DispatcherQueueTimer? refreshSpinTimer;
 
     public ShellPage()
     {
@@ -93,7 +94,7 @@ public sealed partial class ShellPage : UserControl
             var mirror = session.MirrorState;
             if (mirror.Phase is MirrorPhase.Idle or MirrorPhase.Failed)
             {
-                await session.StartMirrorAsync();
+                NavigateTo(SectionId.Mirror);
             }
             else
             {
@@ -120,126 +121,6 @@ public sealed partial class ShellPage : UserControl
     {
         args.Handled = true;
         App.Instance.MainWindow?.Close();
-    }
-
-    private void MenuRefresh_Click(object sender, RoutedEventArgs e)
-    {
-        RefreshRequested?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void MenuPairing_Click(object sender, RoutedEventArgs e)
-    {
-        NavigateTo(SectionId.Pairing);
-    }
-
-    private async void MenuConnect_Click(
-        object sender,
-        RoutedEventArgs e)
-    {
-        if (session?.CanConnect == true)
-        {
-            await session.ConnectAsync();
-        }
-    }
-
-    private async void MenuDisconnect_Click(
-        object sender,
-        RoutedEventArgs e)
-    {
-        if (session is not null)
-        {
-            await session.DisconnectAllAsync();
-        }
-    }
-
-    private async void MenuRestartAdb_Click(
-        object sender,
-        RoutedEventArgs e)
-    {
-        if (session is not null)
-        {
-            await session.RestartAdbAsync();
-        }
-    }
-
-    private async void MenuStopMirror_Click(
-        object sender,
-        RoutedEventArgs e)
-    {
-        if (session is not null)
-        {
-            await session.StopMirrorAsync();
-        }
-    }
-
-    private void MenuVirtualMic_Click(object sender, RoutedEventArgs e)
-    {
-        NavigateTo(SectionId.VirtualMic);
-    }
-
-    private async void MenuSend_Click(
-        object sender,
-        RoutedEventArgs e)
-    {
-        if (session is not null)
-        {
-            await session.SendBroadcastAsync();
-        }
-    }
-
-    private async void MenuRunCommand_Click(
-        object sender,
-        RoutedEventArgs e)
-    {
-        if (session is not null)
-        {
-            await session.RunFreeCommandAsync();
-        }
-    }
-
-    private void MenuMonitor_Click(object sender, RoutedEventArgs e)
-    {
-        OpenMonitorRequested?.Invoke(this, EventArgs.Empty);
-    }
-
-    private void MenuExit_Click(object sender, RoutedEventArgs e)
-    {
-        App.Instance.MainWindow?.Close();
-    }
-
-    private void MenuUndo_Click(object sender, RoutedEventArgs e)
-    {
-        FocusedTextBox()?.Undo();
-    }
-
-    private void MenuRedo_Click(object sender, RoutedEventArgs e)
-    {
-        FocusedTextBox()?.Redo();
-    }
-
-    private void MenuCut_Click(object sender, RoutedEventArgs e)
-    {
-        FocusedTextBox()?.CutSelectionToClipboard();
-    }
-
-    private void MenuCopy_Click(object sender, RoutedEventArgs e)
-    {
-        FocusedTextBox()?.CopySelectionToClipboard();
-    }
-
-    private void MenuPaste_Click(object sender, RoutedEventArgs e)
-    {
-        FocusedTextBox()?.PasteFromClipboard();
-    }
-
-    private void MenuSelectAll_Click(object sender, RoutedEventArgs e)
-    {
-        FocusedTextBox()?.SelectAll();
-    }
-
-    private TextBox? FocusedTextBox()
-    {
-        return FocusManager.GetFocusedElement(XamlRoot) as TextBox;
     }
 
     public void NavigateTo(SectionId section)
@@ -282,7 +163,47 @@ public sealed partial class ShellPage : UserControl
 
     public void SetBusy(bool busy)
     {
-        BusyBadge.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+        RefreshButton.IsEnabled = !busy;
+        if (busy)
+        {
+            SetRefreshBusy(true);
+        }
+        else
+        {
+            SetRefreshBusy(false);
+        }
+    }
+
+    private void SetRefreshBusy(bool busy)
+    {
+        if (busy)
+        {
+            RefreshSpinTimer.Start();
+        }
+        else
+        {
+            RefreshSpinTimer.Stop();
+            RefreshRotation.Angle = 0;
+        }
+    }
+
+    private Microsoft.UI.Dispatching.DispatcherQueueTimer RefreshSpinTimer
+    {
+        get
+        {
+            if (refreshSpinTimer is null)
+            {
+                refreshSpinTimer = DispatcherQueue.CreateTimer();
+                refreshSpinTimer.Interval = TimeSpan.FromMilliseconds(25);
+                refreshSpinTimer.IsRepeating = true;
+                refreshSpinTimer.Tick += (_, _) =>
+                {
+                    RefreshRotation.Angle = (RefreshRotation.Angle + 9) % 360;
+                };
+            }
+
+            return refreshSpinTimer;
+        }
     }
 
     public void SetTargetDevice(AdbDevice? device, string? nickname = null)

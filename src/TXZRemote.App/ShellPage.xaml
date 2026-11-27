@@ -5,6 +5,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:TXZRemote.App"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    KeyboardAcceleratorPlacementMode="Hidden"
     mc:Ignorable="d">
     <UserControl.KeyboardAccelerators>
         <KeyboardAccelerator
@@ -154,71 +155,12 @@
                     AutomationProperties.Name="应用图标"
                     Stretch="Uniform" />
             </TitleBar.LeftHeader>
-            <TitleBar.RightHeader>
-                <Button
-                    x:Name="AppMenuButton"
-                    Width="40"
-                    Height="32"
-                    Padding="0"
-                    AutomationProperties.Name="应用菜单"
-                    Style="{StaticResource ToolbarIconButtonStyle}"
-                    ToolTipService.ToolTip="应用菜单">
-                    <FontIcon
-                        FontFamily="Segoe Fluent Icons"
-                        FontSize="16"
-                        Glyph="&#xE700;" />
-                    <Button.Flyout>
-                        <MenuFlyout Placement="BottomEdgeAlignedRight">
-                            <MenuFlyoutSubItem Text="设备">
-                                <MenuFlyoutItem Click="MenuRefresh_Click" KeyboardAcceleratorTextOverride="Ctrl+R" Text="重新扫描设备" />
-                                <MenuFlyoutItem Click="MenuPairing_Click" KeyboardAcceleratorTextOverride="Ctrl+K" Text="连接管理…" />
-                                <MenuFlyoutItem Click="MenuConnect_Click" Text="连接当前地址" />
-                                <MenuFlyoutItem Click="MenuDisconnect_Click" Text="断开无线设备" />
-                                <MenuFlyoutSeparator />
-                                <MenuFlyoutItem Click="MenuRestartAdb_Click" Text="重启 ADB" />
-                                <MenuFlyoutItem Click="MenuStopMirror_Click" Text="停止设备画面" />
-                            </MenuFlyoutSubItem>
-                            <MenuFlyoutSubItem Text="调试">
-                                <MenuFlyoutItem Click="MenuVirtualMic_Click" Text="语音注入…" />
-                                <MenuFlyoutSeparator />
-                                <MenuFlyoutItem Click="MenuSend_Click" KeyboardAcceleratorTextOverride="Ctrl+Shift+Enter" Text="发送当前文字" />
-                                <MenuFlyoutItem Click="MenuRunCommand_Click" KeyboardAcceleratorTextOverride="Ctrl+Enter" Text="执行当前 ADB 命令" />
-                            </MenuFlyoutSubItem>
-                            <MenuFlyoutSubItem Text="窗口">
-                                <MenuFlyoutItem Click="MenuMonitor_Click" KeyboardAcceleratorTextOverride="Ctrl+Shift+M" Text="独立查看" />
-                                <MenuFlyoutSeparator />
-                                <MenuFlyoutItem Click="MenuExit_Click" KeyboardAcceleratorTextOverride="Alt+Q" Text="退出" />
-                            </MenuFlyoutSubItem>
-                            <MenuFlyoutSubItem Text="编辑">
-                                <MenuFlyoutItem Click="MenuUndo_Click" Text="撤销" />
-                                <MenuFlyoutItem Click="MenuRedo_Click" Text="重做" />
-                                <MenuFlyoutSeparator />
-                                <MenuFlyoutItem Click="MenuCut_Click" Text="剪切" />
-                                <MenuFlyoutItem Click="MenuCopy_Click" Text="复制" />
-                                <MenuFlyoutItem Click="MenuPaste_Click" Text="粘贴" />
-                                <MenuFlyoutItem Click="MenuSelectAll_Click" Text="全选" />
-                            </MenuFlyoutSubItem>
-                        </MenuFlyout>
-                    </Button.Flyout>
-                </Button>
-            </TitleBar.RightHeader>
             <TitleBar.Content>
                 <StackPanel
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
                     Orientation="Horizontal"
                     Spacing="8">
-                        <InfoBadge
-                            x:Name="BusyBadge"
-                            VerticalAlignment="Center"
-                            Visibility="Collapsed"
-                            AutomationProperties.Name="操作进行中">
-                            <InfoBadge.IconSource>
-                                <FontIconSource
-                                    FontFamily="Segoe Fluent Icons"
-                                    Glyph="&#xE895;" />
-                            </InfoBadge.IconSource>
-                        </InfoBadge>
                         <StackPanel Orientation="Horizontal" Spacing="5">
                             <FontIcon
                                 x:Name="TopTargetIcon"
@@ -236,14 +178,21 @@
                                 TextTrimming="CharacterEllipsis" />
                         </StackPanel>
                         <Button
+                            x:Name="RefreshButton"
                             Click="Refresh_Click"
                             Style="{StaticResource ToolbarIconButtonStyle}"
-                            ToolTipService.ToolTip="刷新设备列表"
+                            ToolTipService.ToolTip="刷新设备列表（Ctrl+R）"
                             AutomationProperties.AutomationId="TopRefreshButton">
                             <FontIcon
+                                x:Name="RefreshGlyph"
                                 FontFamily="Segoe Fluent Icons"
                                 FontSize="15"
-                                Glyph="&#xE72C;" />
+                                Glyph="&#xE72C;"
+                                RenderTransformOrigin="0.5,0.5">
+                                <FontIcon.RenderTransform>
+                                    <RotateTransform x:Name="RefreshRotation" />
+                                </FontIcon.RenderTransform>
+                            </FontIcon>
                         </Button>
                         <Button
                             x:Name="OpenMonitorButton"
